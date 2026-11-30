@@ -1094,6 +1094,12 @@
 #pane-review .rv-pin{font-family:'DM Mono',monospace;font-size:9px;color:#c09c48;border:1px solid #e7d9b0;padding:1px 5px;border-radius:9px;margin-left:6px;vertical-align:1px;}
 #pane-review .rv-note{font-size:11.5px;color:#64748b;margin-top:11px;line-height:1.55;}
 #pane-review .rv-pagetitle{font-family:'DM Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#2d3f57;font-weight:500;margin:2px 0 12px;}
+#pane-review .rv-reveal{margin-top:14px;border-top:1px solid #e7e5df;width:100%;}
+#pane-review .rv-reveal summary{list-style:none;cursor:pointer;font-family:'DM Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#2d3f57;font-weight:500;padding:11px 0 0;display:flex;align-items:center;gap:8px;}
+#pane-review .rv-reveal summary::-webkit-details-marker{display:none;}
+#pane-review .rv-reveal summary::before{content:'+';font-size:14px;color:#64748b;font-weight:600;}
+#pane-review .rv-reveal[open] summary::before{content:'\2212';}
+#pane-review .rv-reveal .rv-lead{margin-top:10px;}
 #pane-review .rv-exp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;}
 @media(max-width:720px){#pane-review .rv-exp{grid-template-columns:1fr}}
 #pane-review .rv-ecard{border:1px solid #e7e5df;padding:14px 16px;background:#fcfcfa;}
@@ -1323,16 +1329,6 @@ header.title-block { display: none !important; }
     <div>
       <span class="hdr-tag">HUGO TECHNOLOGIES</span>
       <div class="hdr-title">GiftHealth Billing Portal <span style="font-size:11px;color:#aaa;font-family:'DM Mono',monospace;">v4 unified</span></div>
-<div class="tabbar" id="tabs">
-  <button class="tab active" data-tab="summary">Billing Summary</button>
-  <button class="tab" data-tab="gastro">Gastro</button>
-  <button class="tab" data-tab="sa">Lilly SA</button>
-  <button class="tab" data-tab="lagos">Lilly Lagos</button>
-  <button class="tab" data-tab="mo">Lilly MO</button>
-  <button class="tab" data-tab="action">Action Required</button>
-  <button class="tab" data-tab="outliers">Outliers &amp; Insights</button>
-  <button class="tab tab-internal" data-tab="internal" id="tab-internal-btn" style="display:none;">&#128274; Internal</button>
-</div>
 
 <div class="topnav" id="topnav" style="display:none;">
   <button class="topbtn active" data-group="billing">Billing</button>
@@ -1344,7 +1340,7 @@ header.title-block { display: none !important; }
   <button data-tab="sa">SA <span class="pill" id="pill-sa"></span></button>
   <button data-tab="mo">MO <span class="pill" id="pill-mo"></span></button>
   <button data-tab="gastro">Gastro <span class="pill" id="pill-gastro"></span></button>
-  <button data-tab="review">Hours review</button>
+  <button data-tab="review">Oct 26 review</button>
   <button data-tab="internal" class="tab-internal">Internal <span class="pill internal-pill">$</span></button>
   <label class="bill-month-wrap"><span>Billing month</span><select id="month-select" class="bill-month"></select></label>
 </nav>
@@ -7164,7 +7160,8 @@ function renderReviewPane(){
     +'<div class="rv-hero">October hours are overstated by <span class="big">3,228 hours</span> &mdash; about <span class="big">$44,855</span>, or 2.7% of the total invoice.</div>'
     +'<div class="rv-drivers"><div class="rv-dcard split"><div class="rv-dl">Driver 1 &middot; Split-shift gap</div><div class="rv-dv">$35,294</div><div class="rv-dd">Lagos, 30 agents. The unpaid mid-shift gap was counted as worked time.</div></div>'
     +'<div class="rv-dcard outage"><div class="rv-dl">Driver 2 &middot; Unavailable-time codes</div><div class="rv-dv">$9,561</div><div class="rv-dd">Mostly SA. Admin leave, offline system issues and BPO-unavailable time.</div></div></div>'
-    +'<p class="rv-lead">The agents flagged at 200 to 600 hours are a <b>display artifact, not the bill</b> &mdash; the billing view shows Total Hours, which sums work, meal, breaks, the split-shift gap, leave and time off. We bill on <b>GiftHealth&rsquo;s own validation methodology</b>: start from Total Hours and deduct the activity columns GiftHealth specifies (meal and paid breaks are not deducted, so they are billed). The split-shift and unavailable-time columns are <b>recent additions to the Assembled export that were not on that deduction list</b>, so they were not being removed. We have caught them and are correcting. The Lagos split-shift gap is about 80% of the overstatement; a couple of individual agents with unexplained hours are flagged for agent-by-agent follow-up.</p></div>'
+    +'<details class="rv-reveal"><summary>Why the flagged hours are a display artifact, not the bill</summary>'
+    +'<p class="rv-lead">The agents flagged at 200 to 600 hours are a <b>display artifact, not the bill</b> &mdash; the billing view shows Total Hours, which sums work, meal, breaks, the split-shift gap, leave and time off. We bill on <b>GiftHealth&rsquo;s own validation methodology</b>: start from Total Hours and deduct the activity columns GiftHealth specifies (meal and paid breaks are not deducted, so they are billed). The split-shift and unavailable-time columns are <b>recent additions to the Assembled export that were not on that deduction list</b>, so they were not being removed. We have caught them and are correcting. The Lagos split-shift gap is about 80% of the overstatement; a couple of individual agents with unexplained hours are flagged for agent-by-agent follow-up.</p></details></div>'
     +'<div class="card"><div class="rv-eyebrow">2 &middot; What is driving it</div><h2 class="rv-h2">The gap is two sites, two causes</h2>'
     +'<div class="rv-sect"><span style="color:#c0603a;font-weight:600;">Lagos is the split-shift gap</span>; <span style="color:#2d7d74;font-weight:600;">SA is the unavailable-time codes</span>. Missouri and Gastro are immaterial.</div>'
     +'<table class="rv-t"><thead><tr><th>Site</th><th class="num">Overstatement</th><th class="num">% of bill</th><th class="num">Hours</th><th class="num">Agents</th><th>Cause</th></tr></thead><tbody>'+drv+'</tbody>'
